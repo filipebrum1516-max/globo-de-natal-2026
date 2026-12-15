@@ -1,38 +1,33 @@
-# Globo de neve · Natal 2026
+# Árvores de Natal · rede social de 2026
 
-Um site de Natal para quem fez parte do meu 2026. Ao entrar, uma névoa de neve cobre a tela e a trilha começa. A névoa se abre e aparece um globo de neve. A pessoa digita o nome, sacode o globo (no botão ou balançando o celular) e uma lembrança cai lá dentro.
+Cada pessoa cria uma conta, planta quantas árvores quiser (família, amigos, trabalho…) e manda o link. Quem abre o link entra com a própria conta e pendura um enfeite com uma mensagem, escolhendo a forma, a cor e o galho. **Todo mundo vê os enfeites e quem pendurou, mas só o dono da árvore lê as mensagens.**
 
-## O que tem
+Na entrada tem uma névoa de neve com trilha sonora e um globo de neve com uma mensagem de carinho do autor do site para quem chega.
 
-- **Entrada com névoa de neve** e música desde o primeiro toque.
-- **Globo de neve realista**: vidro com reflexos, base de madeira com aro de latão, plaquinha gravada e uma vila com casa iluminada. A neve gira quando você sacode.
-- **Trilha sonora** tocada pelo próprio navegador, sem arquivos de áudio: *Noite Feliz* e *Jingle Bells* (ambas de domínio público) e *Valsa do globo* (original). Tem botão de pausar e de próxima música.
-- **Mensagem personalizada**: quem está na lista recebe a própria mensagem. Quem não está recebe uma lembrança sorteada.
-- **Árvore "Quem fez meu 2026"**: cada enfeite é uma pessoa.
-- **Recados com painel só seu**: a pessoa deixa uma mensagem e você lê todas em `painel.html`, com e-mail e senha.
+## Arquivos
 
-## Personalizar
+| Arquivo | O que é |
+| --- | --- |
+| `index.html`, `style.css`, `app.js` | O site |
+| `musica.js` | Trilha tocada pelo navegador: Noite Feliz, Jingle Bells (domínio público) e uma valsa original |
+| `mensagens.js` | **Edite aqui**: seu nome, as mensagens do globo e a conexão com o Supabase |
+| `supabase.sql` | Tabelas e regras de segurança do banco |
+| `supabase-lib.js` | Biblioteca oficial do Supabase (supabase-js 2.119.2, licença MIT) |
 
-Edite só o **`mensagens.js`**: seu nome (`autor`), as pessoas com a mensagem de cada uma e as frases sorteadas.
+## Banco de dados (Supabase)
 
-## Ligar o painel de recados (grátis, uns 5 minutos)
+O projeto `arvores-de-natal` já está criado e o `supabase.sql` já foi rodado. Se um dia precisar recriar:
 
-Os recados ficam guardados no [Supabase](https://supabase.com), um banco de dados com plano gratuito.
+1. Crie um projeto no Supabase e rode o `supabase.sql` em **SQL Editor**.
+2. Em **Authentication › URL Configuration**, coloque o endereço do site em *Site URL* e em *Redirect URLs* (com `/**` no final).
+3. Copie a *Project URL* e a *publishable key* (Project Settings › API Keys) para o `mensagens.js`.
 
-1. Crie uma conta no Supabase e um projeto novo (qualquer nome e região).
-2. No projeto, abra **SQL Editor › New query**, cole o conteúdo de `supabase.sql` e clique em **Run**.
-3. Em **Authentication › Users › Add user › Create new user**, crie **o seu** usuário com e-mail e senha. É com eles que você entra no painel.
-4. Em **Authentication › Sign In / Providers**, **desligue "Allow new users to sign up"**. Assim ninguém mais consegue criar conta e ler os recados.
-5. Em **Project Settings › API**, copie a **Project URL** e a chave **anon public** para `supabaseUrl` e `supabaseChave` no `mensagens.js`.
+### Ligar o login com Google
 
-Pronto: abra `https://SEU-USUARIO.github.io/globo-de-natal-2026/painel.html` e entre com seu e-mail e senha. Os visitantes conseguem **deixar** recados, mas só você consegue **ler** e **apagar**.
+1. No Google Cloud Console, crie credenciais **OAuth client ID** (tipo *Web application*) com a URL de callback que o Supabase mostra em **Authentication › Sign In / Providers › Google**.
+2. Cole o Client ID e o Client Secret no Supabase e ative o Google.
+3. No `mensagens.js`, mude `google: false` para `google: true`.
 
-Enquanto o Supabase não estiver configurado, o recado é enviado pelo WhatsApp (se você colocar seu número em `whatsapp`) ou copiado para a pessoa te mandar.
+### E-mails
 
-## Publicar com GitHub Pages
-
-**Settings › Pages › Deploy from a branch**, branch `main`, pasta `/ (root)`. O site fica em `https://SEU-USUARIO.github.io/globo-de-natal-2026/`.
-
-## Sobre a música começar sozinha
-
-Os navegadores não deixam um site tocar som antes de a pessoa tocar na tela. Por isso a entrada tem a névoa com o botão **Entrar com música**: o primeiro toque já começa a trilha. Em navegadores que permitem tocar sozinho (por exemplo, quando a pessoa já visitou o site), a música começa direto na névoa.
+O Supabase gratuito envia poucos e-mails por hora (confirmação de conta e link mágico). Para muita gente entrando ao mesmo tempo, configure um SMTP próprio em **Authentication › Emails**, ou desligue *Confirm email* em **Sign In / Providers › Email**.

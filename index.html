@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#07140f">
-<title>Globo de neve · Natal 2026</title>
-<meta name="description" content="Sacuda o globo de neve e receba uma lembrança de quem fez parte do meu 2026.">
-<meta property="og:title" content="Sacuda o globo. Um pedaço do meu 2026 cai pra você.">
-<meta property="og:description" content="Um globo de neve de Natal com mensagens para quem fez parte do meu ano.">
+<title>Árvores de Natal · 2026</title>
+<meta name="description" content="Crie sua árvore de Natal, mande o link e receba mensagens em forma de enfeites.">
+<meta property="og:title" content="Pendure um enfeite na minha árvore de Natal">
+<meta property="og:description" content="Uma rede de árvores de Natal: cada enfeite é uma mensagem que só o dono da árvore lê.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='28' r='24' fill='%23123a4a' stroke='%23fff' stroke-width='3'/%3E%3Cpath d='M10 50h44l-4 12H14z' fill='%236b3a1f'/%3E%3Ccircle cx='24' cy='20' r='3' fill='%23fff'/%3E%3Ccircle cx='38' cy='28' r='2' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -115,11 +115,24 @@
   </div>
 </div>
 
+<header class="barra" id="barra" hidden>
+  <a class="marca" href="#explorar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l5 7h-3l4 6h-3l4 6H5l4-6H6l4-6H7z"/></svg><span>Árvores de Natal</span></a>
+  <nav class="menu" aria-label="Principal">
+    <a href="#explorar" data-rota="explorar">Explorar</a>
+    <a href="#minhas" data-rota="minhas">Minhas árvores</a>
+  </nav>
+  <div class="barra__dir">
+    <div class="player"></div>
+    <button class="conta" type="button" id="btn-conta"></button>
+  </div>
+</header>
+
 <main id="app">
 
-  <section class="tela ativa" id="inicio" aria-labelledby="t-inicio">
+  <!-- ===== globo de boas-vindas ===== -->
+  <section class="tela" id="inicio" aria-labelledby="t-inicio" hidden>
     <div class="topo"><div class="player"></div></div>
-    <h1 id="t-inicio">Sacuda o globo.<br>Um pedaço do meu ano cai pra você.</h1>
+    <h1 id="t-inicio">Antes de tudo, sacuda o globo.<br>Deixei um carinho pra você.</h1>
     <div class="globo" id="globo1">
       <div class="globo__sombra"></div>
       <div class="globo__vidro">
@@ -132,22 +145,18 @@
 
     </div>
     <form class="acoes" id="form-sacudir">
-      <label for="nome">Pra quem é essa lembrança?</label>
+      <label for="nome">Seu nome</label>
       <input id="nome" type="text" autocomplete="given-name" placeholder="Digite seu nome" maxlength="40">
       <button class="btn" type="submit">
         <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12c2-4 4-4 6 0s4 4 6 0 4-4 4-4"/><path d="M4 18c2-4 4-4 6 0s4 4 6 0"/></svg>
         Sacudir o globo
       </button>
-      <a class="link" href="#arvore" data-ir="arvore">Ver a árvore de quem fez meu 2026</a>
+      <button class="link" type="button" data-seguir>Pular e ir pras árvores</button>
     </form>
   </section>
 
   <section class="tela" id="mensagem" aria-labelledby="t-msg" hidden>
-    <div class="topo">
-      <button class="redondo" type="button" data-ir="inicio" aria-label="Voltar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-      <div class="player"></div>
-      <button class="redondo" type="button" data-ir="arvore" aria-label="Ver a árvore"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l6 8h-3l4 6H5l4-6H6z"/><path d="M12 17v4"/></svg></button>
-    </div>
+    <div class="topo"><div class="player"></div></div>
     <div class="globo grande" id="globo2">
       <div class="globo__sombra"></div>
       <div class="globo__vidro">
@@ -164,89 +173,120 @@
       <svg class="globo__base" viewBox="0 0 300 120" aria-hidden="true"><use href="#base"/><text x="150" y="88" class="placa" id="placa-msg">Feliz Natal</text></svg>
 
     </div>
-    <div class="meses-bloco">
-      <p id="contagem"></p>
-      <ol class="meses" id="meses" aria-hidden="true"></ol>
-    </div>
     <div class="acoes">
-      <button class="btn" type="button" id="de-novo">
+      <button class="btn" type="button" data-seguir id="btn-seguir">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3l6 8h-3l4 6H5l4-6H6z"/><path d="M12 17v4"/></svg>
+        <span>Entrar na rede de árvores</span>
+      </button>
+      <button class="btn contorno" type="button" id="de-novo">
         <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12c2-4 4-4 6 0s4 4 6 0 4-4 4-4"/><path d="M4 18c2-4 4-4 6 0s4 4 6 0"/></svg>
         Sacudir de novo
       </button>
-      <button class="btn contorno" type="button" data-ir="resposta">
-        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/></svg>
-        Deixar uma mensagem pra mim
+    </div>
+  </section>
+
+  <!-- ===== entrar / criar conta ===== -->
+  <section class="tela rede" id="entrar" aria-labelledby="t-entrar" hidden>
+    <div class="cartao">
+      <h1 id="t-entrar">Entre pra pendurar enfeites</h1>
+      <p class="sub">Com sua conta você cria suas árvores e deixa mensagens nas árvores dos amigos.</p>
+      <button class="btn google" type="button" id="com-google">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M22.6 12.3c0-.8-.1-1.5-.2-2.2H12v4.2h5.9a5 5 0 0 1-2.2 3.3v2.7h3.6c2-1.9 3.3-4.7 3.3-8z"/><path fill="#34A853" d="M12 23c3 0 5.5-1 7.3-2.7l-3.6-2.7c-1 .7-2.2 1.1-3.7 1.1-2.9 0-5.3-1.9-6.2-4.5H2.1v2.8A11 11 0 0 0 12 23z"/><path fill="#FBBC05" d="M5.8 14.2a6.6 6.6 0 0 1 0-4.3V7.1H2.1a11 11 0 0 0 0 9.9z"/><path fill="#EA4335" d="M12 5.4c1.6 0 3 .6 4.2 1.6l3.1-3.1A11 11 0 0 0 2.1 7.1l3.7 2.8C6.7 7.3 9.1 5.4 12 5.4z"/></svg>
+        Continuar com Google
       </button>
-      <button class="link" type="button" id="compartilhar">Mandar essa lembrança pra alguém</button>
+      <div class="ou"><span>ou com e-mail</span></div>
+      <div class="abas" role="tablist">
+        <button type="button" role="tab" id="aba-entrar" aria-selected="true">Entrar</button>
+        <button type="button" role="tab" id="aba-criar" aria-selected="false">Criar conta</button>
+      </div>
+      <form id="form-conta" class="form">
+        <div class="campo" id="campo-nome" hidden><label for="c-nome">Seu nome</label><input id="c-nome" type="text" maxlength="40" autocomplete="name"></div>
+        <div class="campo"><label for="c-email">E-mail</label><input id="c-email" type="email" autocomplete="email" required></div>
+        <div class="campo"><label for="c-senha">Senha</label><input id="c-senha" type="password" minlength="6" autocomplete="current-password" required></div>
+        <p class="erro" id="erro-conta" role="alert"></p>
+        <button class="btn" type="submit" id="btn-conta-enviar">Entrar</button>
+        <button class="link" type="button" id="link-magico">Prefiro receber um link mágico no e-mail</button>
+      </form>
     </div>
   </section>
 
-  <section class="tela" id="arvore" aria-labelledby="t-arv" hidden>
-    <div class="topo">
-      <button class="redondo" type="button" data-ir="inicio" aria-label="Voltar ao globo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-      <div class="player"></div>
-      <span class="espaco"></span>
+  <!-- ===== minhas árvores ===== -->
+  <section class="tela rede" id="minhas" aria-labelledby="t-minhas" hidden>
+    <div class="cab">
+      <div><h1 id="t-minhas" class="esq">Minhas árvores</h1><p class="sub esq" id="ola"></p></div>
+      <a class="btn mini" href="#nova"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Nova árvore</a>
     </div>
-    <h1 id="t-arv">Quem fez meu 2026</h1>
-    <p class="sub">Cada enfeite é uma pessoa. Toque para ler.</p>
-    <div class="arvore">
-      <svg class="pinheiro" viewBox="0 0 390 500" aria-hidden="true">
-        <defs><linearGradient id="pin" x1="0" x2="1"><stop offset="0" stop-color="#0f3a2d"/><stop offset=".5" stop-color="#1d6049"/><stop offset="1" stop-color="#0c2f24"/></linearGradient></defs>
-        <path d="M195 10 L240 120 Q220 116 205 112 L285 240 Q250 236 225 228 L330 360 Q290 358 255 350 L370 440 L20 440 L135 350 Q100 358 60 360 L165 228 Q140 236 105 240 L185 112 Q170 116 150 120 Z" fill="url(#pin)"/>
-        <path d="M150 120 Q195 132 240 120 M105 240 Q195 256 285 240 M60 360 Q195 380 330 360 M20 440 Q195 462 370 440" stroke="#eef4f2" stroke-width="5" fill="none" stroke-linecap="round" opacity=".9"/>
-        <rect x="176" y="444" width="38" height="44" rx="3" fill="#5a3320"/>
-      </svg>
-      <svg class="estrela" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.6 6.9H22l-6 4.6 2.3 7.1L12 16.3 5.7 20.6 8 13.5 2 8.9h7.4z"/></svg>
+    <div class="grade" id="lista-minhas"></div>
+  </section>
+
+  <section class="tela rede" id="nova" aria-labelledby="t-nova" hidden>
+    <div class="cartao">
+      <h1 id="t-nova">Nova árvore</h1>
+      <p class="sub">Dê um nome, escolha o estilo e mande o link pra quem você quiser.</p>
+      <form id="form-nova" class="form">
+        <div class="campo"><label for="n-titulo">Nome da árvore</label><input id="n-titulo" type="text" maxlength="60" placeholder="Ex.: Família 2026, Amigos da facul" required></div>
+        <fieldset><legend>Estilo</legend><div class="temas" id="temas"></div></fieldset>
+        <label class="check"><input type="checkbox" id="n-publica" checked> Aparecer em Explorar</label>
+        <p class="erro" id="erro-nova" role="alert"></p>
+        <button class="btn" type="submit">Plantar árvore</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ===== ver uma árvore ===== -->
+  <section class="tela rede" id="arvore" aria-labelledby="t-arv" hidden>
+    <div class="arv-cab">
+      <h1 id="t-arv"></h1>
+      <p class="sub" id="arv-dono"></p>
+    </div>
+    <div class="arvore" id="arv-area">
+      <div id="arv-desenho"></div>
       <div id="enfeites"></div>
+      <div class="dica-galho" id="dica-galho" hidden>Toque num galho pra pendurar</div>
     </div>
-    <div class="legenda" id="legenda"></div>
-    <div class="acoes"><button class="btn" type="button" data-ir="inicio">Voltar ao globo</button></div>
+    <p class="legenda" id="arv-legenda"></p>
+    <div class="acoes linha" id="arv-acoes"></div>
   </section>
 
-  <section class="tela" id="resposta" aria-labelledby="t-resp" hidden>
-    <div class="topo">
-      <button class="redondo" type="button" data-ir="voltar" aria-label="Voltar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-      <div class="player"></div>
-      <span class="espaco"></span>
-    </div>
-    <h1 id="t-resp" class="esq">Sua vez: deixa um enfeite na minha árvore</h1>
-    <p class="sub esq">É opcional, mas eu ia amar ler. Só eu vejo o que você escrever.</p>
-    <form id="form-resposta" class="resposta">
-      <div class="papel">
-        <label for="msg">Pra você, de volta</label>
-        <textarea id="msg" maxlength="280" rows="5" placeholder="Escreve aqui o que 2026 foi pra você com a gente…" required></textarea>
-        <p class="conta" id="conta">0 / 280</p>
-      </div>
-      <div class="campo">
-        <label for="assin">Assinado por</label>
-        <input id="assin" type="text" maxlength="40" autocomplete="given-name" required>
-      </div>
-      <fieldset>
-        <legend>Escolha seu enfeite</legend>
-        <div class="cores" id="cores"></div>
-      </fieldset>
-      <div class="acoes">
-        <button class="btn" type="submit" id="enviar">
-          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3l6 8h-3l4 6H5l4-6H6z"/><path d="M12 17v4"/></svg>
-          Pendurar na árvore
-        </button>
-        <button class="link" type="button" data-ir="inicio">Agora não</button>
-      </div>
-    </form>
+  <!-- ===== explorar ===== -->
+  <section class="tela rede" id="explorar" aria-labelledby="t-exp" hidden>
+    <div class="cab"><div><h1 id="t-exp" class="esq">Explorar árvores</h1><p class="sub esq">As árvores plantadas mais recentemente.</p></div></div>
+    <div class="grade" id="lista-explorar"></div>
   </section>
 
+  <!-- ler um enfeite -->
   <dialog id="janela" aria-labelledby="j-titulo">
     <div class="bilhete solto">
       <h2 id="j-titulo" class="para"></h2>
       <p id="j-texto"></p>
       <p class="assinatura" id="j-assin"></p>
     </div>
-    <button class="btn" type="button" id="fechar">Fechar</button>
+    <div class="dialogo-acoes" id="j-acoes"></div>
+  </dialog>
+
+  <!-- escrever um enfeite -->
+  <dialog id="escrever" aria-labelledby="e-titulo">
+    <form id="form-enfeite" class="form escrever" method="dialog">
+      <h2 id="e-titulo">Seu enfeite</h2>
+      <fieldset><legend>Forma</legend><div class="formas" id="formas"></div></fieldset>
+      <fieldset><legend>Cor</legend><div class="cores" id="cores"></div></fieldset>
+      <div class="papel">
+        <label for="e-texto">Sua mensagem</label>
+        <textarea id="e-texto" maxlength="500" rows="5" placeholder="Escreve aqui o que essa pessoa significou no seu 2026…" required></textarea>
+        <p class="conta-car" id="e-conta">0 / 500</p>
+      </div>
+      <p class="sub esq">Só o dono da árvore vai ler. Os outros veem o enfeite e seu nome.</p>
+      <div class="acoes linha">
+        <button class="btn contorno" type="button" id="e-cancelar">Cancelar</button>
+        <button class="btn" type="submit">Escolher o galho</button>
+      </div>
+    </form>
   </dialog>
 </main>
 
 <div class="aviso" id="aviso" role="status" aria-live="polite"></div>
 
+<script src="supabase-lib.js"></script>
 <script src="mensagens.js"></script>
 <script src="musica.js"></script>
 <script src="app.js"></script>
