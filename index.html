@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a221c">
+<title>Globo de neve · Natal 2026</title>
+<meta name="description" content="Sacuda o globo de neve e receba uma lembrança de quem você fez parte do meu 2026.">
+<meta property="og:title" content="Sacuda o globo. Um pedaço do meu 2026 cai pra você.">
+<meta property="og:description" content="Um globo de neve de Natal com mensagens para quem fez parte do meu ano.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='28' r='24' fill='%23123a30' stroke='%23fff' stroke-width='3'/%3E%3Crect x='12' y='48' width='40' height='12' rx='4' fill='%23d7263d'/%3E%3Ccircle cx='24' cy='20' r='3' fill='%23fff'/%3E%3Ccircle cx='38' cy='28' r='2' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=DM+Sans:wght@400;500;700&family=Caveat:wght@600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="neve" aria-hidden="true"></canvas>
+
+<svg class="varal" aria-hidden="true" viewBox="0 0 390 70" preserveAspectRatio="none">
+  <path d="M-5 18 Q195 70 395 18" stroke="#2f5a4a" stroke-width="2" fill="none"/>
+  <g id="luzes"></g>
+</svg>
+
+<main id="app">
+
+  <!-- ===== INÍCIO ===== -->
+  <section class="tela ativa" id="inicio" aria-labelledby="t-inicio">
+    <div class="topo"><button class="trilha" type="button" aria-pressed="false"></button></div>
+    <h1 id="t-inicio">Sacuda o globo.<br>Um pedaço do meu ano cai pra você.</h1>
+
+    <div class="globo" id="globo1">
+      <div class="brilho-chao"></div>
+      <div class="vidro">
+        <svg class="cena" viewBox="0 0 300 300" aria-hidden="true">
+          <circle cx="225" cy="70" r="18" fill="#fff3d6" opacity=".9"/><circle cx="233" cy="64" r="16" fill="#123a30"/>
+          <path d="M0 225 Q150 195 300 225 L300 300 L0 300 Z" fill="#f6efe2"/>
+          <path d="M0 238 Q80 228 160 240 T300 236 L300 300 L0 300Z" fill="#e6ddcb"/>
+          <polygon points="40,232 60,168 80,232" fill="#1f6b4d"/><polygon points="47,200 60,150 73,200" fill="#2a8a63"/><polygon points="52,172 60,138 68,172" fill="#34a374"/>
+          <g class="fumaca"><circle cx="186" cy="138" r="6" fill="#fff" opacity=".5"/><circle cx="190" cy="126" r="8" fill="#fff" opacity=".35"/></g>
+          <rect x="180" y="146" width="12" height="24" fill="#8f1828"/>
+          <rect x="118" y="178" width="78" height="56" fill="#d7263d"/>
+          <polygon points="108,182 157,140 206,182" fill="#f6efe2"/>
+          <rect x="149" y="202" width="18" height="32" fill="#3a1d12"/><circle cx="163" cy="219" r="1.5" fill="#ffd36b"/>
+          <rect class="janela" x="126" y="192" width="16" height="14" fill="#ffd36b"/><rect class="janela" x="174" y="192" width="16" height="14" fill="#ffd36b"/>
+          <path d="M150 234 Q140 260 120 300" stroke="#d9cdb6" stroke-width="10" fill="none"/>
+          <polygon points="226,234 244,176 262,234" fill="#1f6b4d"/><polygon points="232,206 244,160 256,206" fill="#2a8a63"/>
+          <circle cx="244" cy="158" r="3" fill="#ffd36b" class="pisca"/>
+          <g stroke="#b9ac94" stroke-width="3"><line x1="200" y1="246" x2="200" y2="262"/><line x1="214" y1="246" x2="214" y2="262"/><line x1="228" y1="246" x2="228" y2="262"/><line x1="194" y1="252" x2="234" y2="252"/></g>
+        </svg>
+        <canvas class="neve-globo" aria-hidden="true"></canvas>
+        <div class="reflexo"></div>
+      </div>
+      <div class="base-topo"></div>
+      <div class="base"><span>obrigado por 2026</span></div>
+    </div>
+
+    <form class="acoes" id="form-sacudir">
+      <label for="nome">Pra quem é essa lembrança?</label>
+      <input id="nome" type="text" autocomplete="given-name" placeholder="Digite seu nome" maxlength="40">
+      <button class="btn" type="submit">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12c2-4 4-4 6 0s4 4 6 0 4-4 4-4"/><path d="M4 18c2-4 4-4 6 0s4 4 6 0"/></svg>
+        Sacudir o globo
+      </button>
+      <a class="link" href="#arvore" data-ir="arvore">Ver a árvore de quem fez meu 2026</a>
+    </form>
+  </section>
+
+  <!-- ===== MENSAGEM ===== -->
+  <section class="tela" id="mensagem" aria-labelledby="t-msg" hidden>
+    <div class="topo">
+      <button class="redondo" type="button" data-ir="inicio" aria-label="Voltar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button class="trilha" type="button" aria-pressed="false"></button>
+      <button class="redondo" type="button" data-ir="arvore" aria-label="Ver a árvore"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l6 8h-3l4 6H5l4-6H6z"/><path d="M12 17v4"/></svg></button>
+    </div>
+
+    <div class="globo grande">
+      <div class="brilho-chao"></div>
+      <div class="vidro">
+        <svg class="cena" viewBox="0 0 300 300" aria-hidden="true"><path d="M0 245 Q150 218 300 245 L300 300 L0 300 Z" fill="#f6efe2"/></svg>
+        <canvas class="neve-globo" aria-hidden="true"></canvas>
+        <div class="bilhete" id="bilhete">
+          <h2 id="t-msg" class="para"></h2>
+          <p id="texto-msg"></p>
+          <p class="assinatura" id="assinatura"></p>
+          <div class="selo" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2l2.6 6.9H22l-6 4.6 2.3 7.1L12 16.3 5.7 20.6 8 13.5 2 8.9h7.4z"/></svg></div>
+        </div>
+        <div class="reflexo"></div>
+      </div>
+      <div class="base-topo"></div>
+      <div class="base"><span id="base-msg">Feliz Natal</span></div>
+    </div>
+
+    <div class="meses-bloco">
+      <p id="contagem"></p>
+      <ol class="meses" id="meses" aria-hidden="true"></ol>
+    </div>
+
+    <div class="acoes">
+      <button class="btn" type="button" id="de-novo">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12c2-4 4-4 6 0s4 4 6 0 4-4 4-4"/><path d="M4 18c2-4 4-4 6 0s4 4 6 0"/></svg>
+        Sacudir de novo
+      </button>
+      <button class="btn contorno" type="button" data-ir="resposta">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/></svg>
+        Deixar uma mensagem pra mim
+      </button>
+      <button class="link" type="button" id="compartilhar">Mandar essa lembrança pra alguém</button>
+    </div>
+  </section>
+
+  <!-- ===== ÁRVORE ===== -->
+  <section class="tela" id="arvore" aria-labelledby="t-arv" hidden>
+    <h1 id="t-arv">Quem fez meu 2026</h1>
+    <p class="sub">Cada enfeite é uma pessoa. Toque para ler.</p>
+    <div class="arvore" id="arvore-desenho">
+      <svg class="pinheiro" viewBox="0 0 390 500" aria-hidden="true">
+        <polygon points="195,10 370,440 20,440" fill="#174a3a"/>
+        <polygon points="195,10 300,290 90,290" fill="#1f5e48"/>
+        <rect x="175" y="440" width="40" height="44" fill="#5a3320"/>
+      </svg>
+      <svg class="estrela pisca" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.6 6.9H22l-6 4.6 2.3 7.1L12 16.3 5.7 20.6 8 13.5 2 8.9h7.4z"/></svg>
+      <div id="enfeites"></div>
+    </div>
+    <div class="legenda" id="legenda"></div>
+    <div class="acoes linha">
+      <button class="trilha" type="button" aria-pressed="false"></button>
+      <button class="btn" type="button" data-ir="inicio">Voltar ao globo</button>
+    </div>
+  </section>
+
+  <!-- ===== RESPOSTA ===== -->
+  <section class="tela" id="resposta" aria-labelledby="t-resp" hidden>
+    <div class="topo">
+      <button class="redondo" type="button" data-ir="voltar" aria-label="Voltar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button class="trilha" type="button" aria-pressed="false"></button>
+      <span class="espaco"></span>
+    </div>
+    <h1 id="t-resp" class="esq">Sua vez: deixa um enfeite na minha árvore</h1>
+    <p class="sub esq">É opcional, mas eu ia amar ler.</p>
+    <form id="form-resposta" class="resposta">
+      <div class="papel">
+        <label for="msg">Pra você, de volta</label>
+        <textarea id="msg" maxlength="280" rows="5" placeholder="Escreve aqui o que 2026 foi pra você com a gente…" required></textarea>
+        <p class="conta" id="conta">0 / 280</p>
+      </div>
+      <div class="campo">
+        <label for="assin">Assinado por</label>
+        <input id="assin" type="text" maxlength="40" autocomplete="given-name" required>
+      </div>
+      <fieldset>
+        <legend>Escolha seu enfeite</legend>
+        <div class="cores" id="cores"></div>
+      </fieldset>
+      <div class="acoes">
+        <button class="btn" type="submit">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3l6 8h-3l4 6H5l4-6H6z"/><path d="M12 17v4"/></svg>
+          Pendurar na árvore
+        </button>
+        <button class="link" type="button" data-ir="inicio">Agora não</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- leitura de um enfeite -->
+  <dialog id="janela" aria-labelledby="j-titulo">
+    <div class="bilhete solto">
+      <h2 id="j-titulo" class="para"></h2>
+      <p id="j-texto"></p>
+      <p class="assinatura" id="j-assin"></p>
+    </div>
+    <button class="btn" type="button" id="fechar">Fechar</button>
+  </dialog>
+</main>
+
+<div class="aviso" id="aviso" role="status" aria-live="polite"></div>
+
+<script src="mensagens.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
