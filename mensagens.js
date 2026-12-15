@@ -12,6 +12,12 @@ window.CONFIG = {
   whatsapp: "",
 
   ano: 2026,
+
+  // Onde os recados ficam guardados para você ler no painel (painel.html).
+  // Veja no README como criar (grátis, 5 minutos). Os dois valores ficam em
+  // Supabase › Project Settings › API. A chave "anon" pode ficar pública.
+  supabaseUrl: "",
+  supabaseChave: "",
 };
 
 // Pessoas que fizeram parte do seu ano.

@@ -1,31 +1,38 @@
 # Globo de neve · Natal 2026
 
-Um site de Natal para quem fez parte do meu 2026. A pessoa digita o nome, sacode o globo (no botão ou balançando o celular) e uma lembrança cai lá dentro, com neve animada e uma trilha de caixinha de música.
+Um site de Natal para quem fez parte do meu 2026. Ao entrar, uma névoa de neve cobre a tela e a trilha começa. A névoa se abre e aparece um globo de neve. A pessoa digita o nome, sacode o globo (no botão ou balançando o celular) e uma lembrança cai lá dentro.
 
 ## O que tem
 
-- **Globo de neve** com neve caindo, que rodopia quando você sacode.
-- **Mensagem personalizada**: quem está na lista recebe a própria mensagem. Quem não está recebe uma lembrança sorteada, sem repetir até acabarem.
-- **Trilha sonora**: melodia original de caixinha de música, tocada pelo próprio navegador (não precisa de arquivo de áudio). Começa na primeira sacudida e tem botão para pausar.
-- **Árvore "Quem fez meu 2026"**: cada enfeite é uma pessoa. Acende quando ela abre a lembrança dela.
-- **Resposta opcional**: a pessoa escreve uma mensagem, escolhe a cor do enfeite e pendura na árvore. A mensagem abre pronta no seu WhatsApp (ou é copiada).
+- **Entrada com névoa de neve** e música desde o primeiro toque.
+- **Globo de neve realista**: vidro com reflexos, base de madeira com aro de latão, plaquinha gravada e uma vila com casa iluminada. A neve gira quando você sacode.
+- **Trilha sonora** tocada pelo próprio navegador, sem arquivos de áudio: *Noite Feliz* e *Jingle Bells* (ambas de domínio público) e *Valsa do globo* (original). Tem botão de pausar e de próxima música.
+- **Mensagem personalizada**: quem está na lista recebe a própria mensagem. Quem não está recebe uma lembrança sorteada.
+- **Árvore "Quem fez meu 2026"**: cada enfeite é uma pessoa.
+- **Recados com painel só seu**: a pessoa deixa uma mensagem e você lê todas em `painel.html`, com e-mail e senha.
 
-## Como personalizar
+## Personalizar
 
-Edite só o arquivo **`mensagens.js`**:
+Edite só o **`mensagens.js`**: seu nome (`autor`), as pessoas com a mensagem de cada uma e as frases sorteadas.
 
-1. Em `CONFIG`, coloque seu nome em `autor` e seu WhatsApp em `whatsapp` (só números, com 55 e DDD).
-2. Em `PESSOAS`, coloque quem fez parte do seu ano, com a mensagem de cada um e o mês da lembrança.
-3. Em `MENSAGENS`, ajuste as frases gerais sorteadas para os outros.
+## Ligar o painel de recados (grátis, uns 5 minutos)
+
+Os recados ficam guardados no [Supabase](https://supabase.com), um banco de dados com plano gratuito.
+
+1. Crie uma conta no Supabase e um projeto novo (qualquer nome e região).
+2. No projeto, abra **SQL Editor › New query**, cole o conteúdo de `supabase.sql` e clique em **Run**.
+3. Em **Authentication › Users › Add user › Create new user**, crie **o seu** usuário com e-mail e senha. É com eles que você entra no painel.
+4. Em **Authentication › Sign In / Providers**, **desligue "Allow new users to sign up"**. Assim ninguém mais consegue criar conta e ler os recados.
+5. Em **Project Settings › API**, copie a **Project URL** e a chave **anon public** para `supabaseUrl` e `supabaseChave` no `mensagens.js`.
+
+Pronto: abra `https://SEU-USUARIO.github.io/globo-de-natal-2026/painel.html` e entre com seu e-mail e senha. Os visitantes conseguem **deixar** recados, mas só você consegue **ler** e **apagar**.
+
+Enquanto o Supabase não estiver configurado, o recado é enviado pelo WhatsApp (se você colocar seu número em `whatsapp`) ou copiado para a pessoa te mandar.
 
 ## Publicar com GitHub Pages
 
-1. No repositório, vá em **Settings › Pages**.
-2. Em *Source*, escolha **Deploy from a branch**, branch `main` e pasta `/ (root)`.
-3. Salve. Em alguns minutos o site fica em `https://SEU-USUARIO.github.io/NOME-DO-REPO/`.
+**Settings › Pages › Deploy from a branch**, branch `main`, pasta `/ (root)`. O site fica em `https://SEU-USUARIO.github.io/globo-de-natal-2026/`.
 
-## Observações
+## Sobre a música começar sozinha
 
-- Site estático: HTML, CSS e JavaScript puros, sem build.
-- As respostas ficam guardadas só no aparelho de quem escreveu. Por isso elas também são enviadas pelo WhatsApp: é assim que chegam até você.
-- Para sacudir balançando o celular no iPhone, o Safari pede permissão de movimento na primeira vez.
+Os navegadores não deixam um site tocar som antes de a pessoa tocar na tela. Por isso a entrada tem a névoa com o botão **Entrar com música**: o primeiro toque já começa a trilha. Em navegadores que permitem tocar sozinho (por exemplo, quando a pessoa já visitou o site), a música começa direto na névoa.

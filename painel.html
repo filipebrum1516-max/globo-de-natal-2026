@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#07140f">
+<title>Meus recados · Natal 2026</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=DM+Sans:wght@400;500;700&family=Caveat:wght@600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+<style>
+  .painel { max-width: 720px; margin: 0 auto; padding: 32px 20px 60px; position: relative; z-index: 2; }
+  .painel h1 { text-align: left; margin: 0; }
+  .painel .sub { text-align: left; }
+  .cartao-login { max-width: 400px; margin: 12vh auto 0; display: flex; flex-direction: column; gap: 14px; }
+  .cartao-login h1 { text-align: center; }
+  .cartao-login .sub { text-align: center; }
+  .cab { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; }
+  .cab .btns { display: flex; gap: 8px; }
+  .pill { height: 44px; padding: 0 16px; border-radius: 22px; border: 1px solid #ffffff33; background: #ffffff0a; color: var(--creme); font: 500 14px "DM Sans", sans-serif; cursor: pointer; }
+  .resumo { display: flex; gap: 12px; margin: 24px 0; flex-wrap: wrap; }
+  .resumo div { flex: 1 1 140px; background: #ffffff0d; border: 1px solid #ffffff1f; border-radius: 16px; padding: 14px 16px; }
+  .resumo b { display: block; font: 400 34px/1 "Young Serif", serif; color: var(--ouro); }
+  .resumo span { font-size: 14px; color: var(--menta); }
+  .lista { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 18px; }
+  .recado { position: relative; background: linear-gradient(#fffaf0, #f7ecd6); color: var(--tinta); border-radius: 4px; padding: 18px 18px 14px 58px; box-shadow: 0 12px 28px #0008; }
+  .recado:nth-child(odd) { transform: rotate(-1deg); } .recado:nth-child(even) { transform: rotate(.8deg); }
+  .recado .bola { position: absolute; left: 14px; top: 18px; width: 30px; height: 30px; border-radius: 50%; }
+  .recado h2 { margin: 0; font: 700 26px/1 "Caveat", cursive; color: #b01e32; }
+  .recado p { margin: 6px 0 0; font: 600 21px/1.15 "Caveat", cursive; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .recado time { display: block; margin-top: 10px; font-size: 12px; color: #8a7a66; }
+  .recado .apagar { position: absolute; right: 8px; top: 8px; width: 36px; height: 36px; border: 0; border-radius: 18px; background: none; color: #8a7a66; cursor: pointer; font-size: 18px; }
+  .recado .apagar:hover { background: #0000000f; }
+  .vazio { text-align: center; color: var(--menta); padding: 40px 0; }
+  .erro { color: #ffb3b3; font-size: 14px; min-height: 20px; margin: 0; }
+  .confirma { display: flex; gap: 6px; align-items: center; margin-top: 10px; font-size: 13px; }
+  .confirma button { height: 32px; padding: 0 12px; border-radius: 16px; border: 1px solid #b01e32; background: #b01e32; color: #fff; cursor: pointer; }
+  .confirma button + button { background: none; color: #6b5a48; border-color: #c9b89a; }
+</style>
+</head>
+<body>
+<div id="bokeh" aria-hidden="true"></div>
+
+<main class="painel">
+  <section id="login" class="cartao-login" hidden>
+    <h1>Meus recados</h1>
+    <p class="sub">Entre para ler quem pendurou um enfeite na sua árvore.</p>
+    <form id="form-login" class="resposta" style="margin-top:12px">
+      <div class="campo"><label for="email">E-mail</label><input id="email" type="email" autocomplete="username" required></div>
+      <div class="campo"><label for="senha">Senha</label><input id="senha" type="password" autocomplete="current-password" required></div>
+      <p class="erro" id="erro-login" role="alert"></p>
+      <button class="btn" type="submit">Entrar</button>
+      <a class="link" href="./">Voltar ao globo</a>
+    </form>
+  </section>
+
+  <section id="sem-config" class="cartao-login" hidden>
+    <h1>Falta conectar</h1>
+    <p class="sub">Preencha <b>supabaseUrl</b> e <b>supabaseChave</b> no arquivo <b>mensagens.js</b>. O passo a passo está no README do repositório.</p>
+    <a class="link" href="./">Voltar ao globo</a>
+  </section>
+
+  <section id="recados" hidden>
+    <div class="cab">
+      <div>
+        <h1>Enfeites na minha árvore</h1>
+        <p class="sub">Recados de quem fez parte do seu 2026, do mais novo ao mais antigo.</p>
+      </div>
+      <div class="btns"><button class="pill" type="button" id="atualizar">Atualizar</button><button class="pill" type="button" id="sair">Sair</button></div>
+    </div>
+    <div class="resumo" id="resumo"></div>
+    <p class="erro" id="erro-lista" role="alert"></p>
+    <div class="lista" id="lista"></div>
+  </section>
+</main>
+
+<script src="mensagens.js"></script>
+<script src="painel.js"></script>
+</body>
+</html>
